@@ -1,0 +1,21 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+
+# Node (frontend/dist is committed on purpose: users do not need Node.js)
+frontend/node_modules/
+
+# Local data: model weights (downloaded on first use), caches, settings and results
+models/
+*.part
+.cache/
+settings.json
+outputs/
+samples/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,33 @@
+[project]
+name = "stem-fission-player"
+version = "0.1.0"
+description = "Listen while it separates: a local web UI for Meta's Stem Fission (vocals / drums / bass / other), made for ear-copying."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  # Stem Fission itself (MIT), pinned to a commit and fetched as a zip so git is not required.
+  "stem-fission @ https://github.com/facebookresearch/stem-fission/archive/68b464ecb92f6d6b60747e52a46279b77e401db5.zip",
+  "torch>=2.11",
+  "torchaudio>=2.11",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "python-multipart>=0.0.9",
+  "soundfile>=0.12",
+  "numpy>=1.24",
+  # Bundled ffmpeg binary, so users do not have to install ffmpeg themselves.
+  "imageio-ffmpeg>=0.5",
+]
+
+[tool.uv]
+# An application, not a library: run with `uv run python -m backend`.
+package = false
+
+# CUDA builds of PyTorch on Windows / Linux (they also run on CPU); the regular builds on macOS.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform != 'darwin'" }]
+torchaudio = [{ index = "pytorch-cu130", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
