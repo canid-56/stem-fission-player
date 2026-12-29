@@ -7,6 +7,8 @@
 
 ![Stem Fission Player の画面 / screenshot](docs/screenshot.jpg)
 
+🎬 デモ動画 / Demo: https://youtu.be/2-vUhWAogMU
+
 > 姉妹アプリ / Sister app: **[DeFormer Player](https://github.com/canid-56/deformer-player)** — 12パートに細かく分けたいとき（非商用モデル）/ for a finer 12-part split (non-commercial model). [デモ動画 / Demo video](https://youtu.be/Z7vYhBx84_8)
 
 ---
